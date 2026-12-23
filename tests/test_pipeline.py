@@ -22,15 +22,15 @@ def test_pipeline():
     assert summary["total_insurer_payout"] == 9733.0
 
     assert (
-        base_dir / "data" / "output" / "approved_claims.csv"
+        base_dir / "output" / "approved_claims.csv"
     ).exists()
 
     assert (
-        base_dir / "data" / "output" / "rejected_claims.csv"
+        base_dir / "output" / "rejected_claims.csv"
     ).exists()
 
     assert (
-        base_dir / "data" / "output" / "clinic_summary.json"
+        base_dir / "output" / "clinic_summary.json"
     ).exists()
 
 

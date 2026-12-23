@@ -99,7 +99,7 @@ def load_outputs(approved, rejected, out_dir: Path):
         json.dump(
             summary,
             file,
-            indent=4
+            indent=2
         )
 
     # 11. Return summary
