@@ -1,17 +1,22 @@
-
 from pathlib import Path
 
-from extraction import load_policies, extract_claims, BASE_DIR
+from extraction import load_policies, extract_claims
 from transformation import transform_claims
 from loading import load_outputs
 
+def run_pipeline(base_dir):
 
-def main():
+    base_dir = Path(base_dir)
 
     # 1. Extraction
-    active_tiers, coverage_rates, max_limit = load_policies()
+    policy_path = base_dir / "data" / "raw" / "insurance_policies.json"
+    raw_dir = base_dir / "data" / "raw"
 
-    raw_rows = extract_claims()
+    active_tiers, coverage_rates, max_limit = load_policies(
+        policy_path
+    )
+
+    raw_rows = extract_claims(raw_dir)
 
     print("Extraction completed!")
 
@@ -26,7 +31,7 @@ def main():
     print("Transformation completed!")
 
     # 3. Loading
-    output_dir = BASE_DIR / "data" / "output"
+    output_dir = base_dir / "data" / "output"
 
     summary = load_outputs(
         approved,
@@ -35,9 +40,15 @@ def main():
     )
 
     print("Loading completed!")
-    print("Summary:")
-    print(summary)
+
+    return summary
 
 
 if __name__ == "__main__":
-    main()
+
+    base_dir = Path(__file__).resolve().parent
+
+    summary = run_pipeline(base_dir)
+
+    print("Summary:")
+    print(summary)

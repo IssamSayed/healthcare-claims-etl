@@ -1,4 +1,3 @@
-
 import csv
 import json
 from pathlib import Path
@@ -43,15 +42,10 @@ def load_outputs(approved, rejected, out_dir: Path):
         "clinic",
         "reason"
     ]
-
     with open(rejected_file, "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
 
-        writer = csv.DictWriter(
-            file,
-            fieldnames=rejected_fields
-        )
-
-        writer.writeheader()
+        writer.writerow(rejected_fields)
         writer.writerows(rejected)
 
     # 4. Calculate unique patients
